@@ -1,0 +1,253 @@
+section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+body {
+  background-color: #f6efe6;
+  color: #101928;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.topbarnav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #101928;
+}
+
+.topbarnav h10 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1ace4d;
+  display: inline-block;
+}
+
+.navbar {
+  background-color: #0b1320 !important;
+  border-bottom: 3px solid #ff6b00;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.Logo {
+  color: #ffffff;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #ff6b00;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.Name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.Info {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  line-height: 1.1;
+}
+
+.navbar .nav-link {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #ff6b00;
+}
+
+.navbar .btn-outline-light {
+  border-color: #ff6b00;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.navbar .btn-outline-light:hover {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  color: #ffffff;
+}
+#Hero {
+  background-image:
+    linear-gradient(95deg, rgba(7, 13, 22, 0.90) 0%, rgba(8, 17, 28, 0.72) 52%, rgba(8, 22, 34, 0.55) 100%),
+    radial-gradient(circle at 75% 60%, rgba(16, 185, 129, 0.22), transparent 55%),
+    url('https://entrepreneurs.ng/wp-content/uploads/2026/02/Entrepreneurs.ng-Image-Articles-2026-02-28T112926.187-1024x576.jpg');
+    min-height: 87vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 4px solid #ff6b00;
+}
+
+#Hero .text-warning {
+  color: #ff6b00 !important;
+}
+
+#Hero .btn-warning {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  color: #ffffff;
+}
+
+#Info .card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(16, 25, 40, 0.08);
+}
+
+#Info .card-header {
+  background-color: #0b1320;
+  color: #ff6b00;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+#Info .btn-primary {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  font-weight: 600;
+}
+
+#Info .btn-primary:hover {
+  background-color: #e05a00;
+  border-color: #e05a00;
+}
+
+#Open_Rental .open-rental-img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+#Open_Rental .open-rental-card {
+  background-color: #0b1320;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #ff6b00;
+}
+
+#Open_Rental .open-rental-tag {
+  color: #ff6b00;
+  letter-spacing: 1.2px;
+}
+
+#Open_Rental .open-rental-btn {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  color: #ffffff;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#Open_Rental .open-rental-btn:hover {
+  background-color: #e55f00;
+  border-color: #e55f00;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (min-width: 992px) {
+  #Open_Rental .open-rental-overlap {
+    margin-left: -60px;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .overlap-card {
+    margin-left: -4rem;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+#Rentals .card {
+  background-color: #0b1320 !important;
+  border: 2px solid #1e293b;
+}
+
+#Rentals .text-warning {
+  color: #ff6b00 !important;
+}
+
+#Rentals .bg-warning {
+  background-color: #ff6b00 !important;
+  color: #ffffff !important;
+}
+
+#Rentals .btn-warning {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  color: #ffffff;
+}
+
+#Rentals .btn-warning:hover {
+  background-color: #e05a00;
+  border-color: #e05a00;
+  color: #ffffff;
+}
+
+#Register-Login #contact {
+  background-color: transparent !important;
+  border-top: none !important;
+}
+
+#Register-Login .card {
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+#Register-Login .btn-primary {
+  background-color: #0b1320;
+  border-color: #0b1320;
+  font-weight: 600;
+}
+
+#Register-Login .btn-primary:hover {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+}
+
+.modal-content {
+  border-radius: 14px;
+  border: none;
+}
+
+.modal-header {
+  background-color: #0b1320;
+  color: #ffffff;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}

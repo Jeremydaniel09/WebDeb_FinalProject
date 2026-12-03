@@ -1,0 +1,312 @@
+:root {
+  --ds-orange: #f97316;
+  --ds-orange-hover: #ea580c;
+  --ds-dark: #0b1118;
+  --ds-card-bg: rgba(15, 22, 31, 0.86);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--ds-dark);
+  color: #ece1e1;
+  overflow-x: hidden;
+}
+
+/* Top Announcement Strip */
+.top-bar {
+  background-color: #0b1017;
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Navbar */
+.main-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brand-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fb923c, #c2410c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border: 2px solid #1e293b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.brand-wordmark {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #111827;
+  text-transform: uppercase;
+}
+
+.brand-wordmark span {
+  color: var(--ds-orange);
+}
+
+.brand-sub {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #475569;
+  text-transform: uppercase;
+  display: block;
+}
+
+.nav-link-custom {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1e293b !important;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+  color: var(--ds-orange) !important;
+}
+
+.btn-nav-book {
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.25rem;
+  border-radius: 50px;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-nav-book:hover {
+  background-color: var(--ds-orange);
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 105px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Badminton court background with dark moody overlay */
+  background-image:
+    linear-gradient(95deg, rgba(7, 13, 22, 0.90) 0%, rgba(8, 17, 28, 0.72) 52%, rgba(8, 22, 34, 0.55) 100%),
+    radial-gradient(circle at 75% 60%, rgba(16, 185, 129, 0.22), transparent 55%),
+    url('https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Eyebrow tagline */
+.eyebrow-line {
+  width: 28px;
+  height: 2px;
+  background-color: var(--ds-orange);
+  display: inline-block;
+}
+
+.eyebrow-text {
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Display Headline */
+.hero-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.hero-title .accent {
+  color: var(--ds-orange);
+  display: block;
+}
+
+.hero-lead {
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+/* Hero Buttons */
+.btn-hero-primary {
+  background-color: var(--ds-orange);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  border: none;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-hero-primary:hover {
+  background-color: var(--ds-orange-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-hero-secondary {
+  background-color: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.btn-hero-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Right Stats Glass Card */
+.stats-card {
+  background: var(--ds-card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 1.75rem 1.85rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  max-width: 340px;
+  width: 100%;
+}
+
+.stats-card-header {
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stat-number {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  min-width: 52px;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+.stats-divider {
+  border-color: rgba(255, 255, 255, 0.12);
+  margin: 1.15rem 0;
+}
+
+.stats-footer {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* Bottom Angled Orange Ticker Strip */
+.ticker-wrapper {
+  position: relative;
+  width: 104%;
+  margin-left: -2%;
+  background-color: var(--ds-orange);
+  color: #0f172a;
+  padding: 0.75rem 0;
+  transform: rotate(-1.3deg);
+  transform-origin: left center;
+  box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.35);
+  margin-bottom: -10px;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.ticker-item {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 2.5rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .stats-card {
+    max-width: 100%;
+    margin-top: 2rem;
+  }
+  .ticker-wrapper {
+    transform: rotate(0deg);
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+}

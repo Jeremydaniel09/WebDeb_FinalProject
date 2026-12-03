@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeremy</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- Your Custom CSS (MUST BE LAST) -->
+<link rel="stylesheet" href="Finalproj.css" />
+</head>
+<body>
+
+<!--Thew top header of nav bar-->
+  <div class="top-bar container py-2">
+        <div class="status-dot">
+        <h10>DAILY SCHEDULE</h10> <h10>10:00 AM - 12:00 PM</h10>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="navbar navbar-expand-lg main-navbar py-3 sticky-top">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="brand-logo-badge" href="#">
+        <div class="brand-icon"> <!--the circle-->
+          <i class="fa-solid fa-dragon"></i><!--Font awesome-->
+        </div>
+        <div>
+          <div class="brand-wordmark">Ziara Court</div>
+          <div class="brand-sub">Bandminton Center</div>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links + CTA -->
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3 me-lg-4 my-3 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#quick-book">Quick Book</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#faq">FAQ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#contact">Contact</a>
+          </li>
+        </ul>
+        <a href="#book" class="btn btn-nav-book d-inline-flex align-items-center gap-2">
+          BOOK A COURT <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section pt-5">
+    <div class="container my-auto py-4 py-lg-5">
+      <div class="row align-items-center justify-content-between">
+        
+        <!-- Left Content Column -->
+        <div class="col-lg-7">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">do pewpew</span>
+          </div>
+
+          <h1 class="hero-title mb-3">
+            pwewpew
+            <span class="accent">Badminton Center</span>
+          </h1>
+
+          <p class="hero-lead mb-4">
+            info 1
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <a href="#book" class="btn btn-hero-primary d-inline-flex align-items-center gap-2">
+              BOOK NOW <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#explore" class="btn btn-hero-secondary d-inline-flex align-items-center gap-2">
+              EXPLORE  <i class="bi bi-arrow-down-circle"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Stats Card Column -->
+        <div class="col-lg-4 d-flex justify-content-lg-end">
+          <div class="stats-card">
+            <div class="stats-card-header mb-4">BUILT FOR BETTER GAMES</div>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="stat-number">02</div>
+              <div class="stat-label">
+                Metro Manila<br />locations
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <div class="stat-number">30</div>
+              <div class="stat-label">
+                Clean, maintained<br />courts
+              </div>
+            </div>
+
+            <hr class="stats-divider" />
+
+            <div class="stats-footer d-flex align-items-center gap-2">
+              <i class="bi bi-lightning-charge-fill text-warning"></i>
+              <span>Book online in minutes</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Angled Orange Ticker Bar -->
+    <div class="ticker-wrapper">
+      <div class="ticker-track">
+        <!-- First Loop -->
+        <span class="ticker-item">EASY ONLINE BOOKING</span>
+        <span class="ticker-item">CLEAN, GAME-READY COURTS</span>
+        <span class="ticker-item">MAKATI &bull; TAGUIG</span>
+        <span class="ticker-item">BADMINTON &amp; PICKLEBALL</span>
+        <span class="ticker-item">PLAY WITH YOUR CREW</span>
+        <span class="ticker-item">YOUR NEXT MATCH STARTS HERE</span>
+        <!-- Duplicate Loop for Seamless Infinite Scroll -->
+        <span class="ticker-item">EASY ONLINE BOOKING</span>
+        <span class="ticker-item">CLEAN, GAME-READY COURTS</span>
+        <span class="ticker-item">MAKATI &bull; TAGUIG</span>
+        <span class="ticker-item">BADMINTON &amp; PICKLEBALL</span>
+        <span class="ticker-item">PLAY WITH YOUR CREW</span>
+        <span class="ticker-item">YOUR NEXT MATCH STARTS HERE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+  </body>
