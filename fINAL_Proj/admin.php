@@ -9,21 +9,21 @@ $conn = sqlsrv_connect($serverName, $connectionOptions);
 if ($conn == false)
     die(print_r(sqlsrv_errors(), true));
 
-$user = $_GET["user"] ?? "Admin";
+$user = $_GET["user"];
 
 if (isset($_POST["add_session"])) {
-    $title = str_replace("'", "''", $_POST["title"]);
-    $sdate = str_replace("'", "''", $_POST["sdate"]);
-    $tslot = str_replace("'", "''", $_POST["tslot"]);
-    sqlsrv_query($conn, "INSERT INTO dbo.OpenPlaySessions(Title, ScheduleDate, TimeSlot) VALUES('$title', '$sdate', '$tslot')");
+    $title = $_POST["title"];
+    $date = $_POST["date"];
+    $slot = $_POST["slot"];
+    sqlsrv_query($conn, "INSERT INTO dbo.OpenPlaySessions(Title, ScheduleDate, TimeSlot) VALUES('$title', '$date', '$slot')");
 }
 
 if (isset($_POST["edit_session"])) {
     $sid = (int)$_POST["sid"];
-    $title = str_replace("'", "''", $_POST["title"]);
-    $sdate = str_replace("'", "''", $_POST["sdate"]);
-    $tslot = str_replace("'", "''", $_POST["tslot"]);
-    sqlsrv_query($conn, "UPDATE dbo.OpenPlaySessions SET Title='$title', ScheduleDate='$sdate', TimeSlot='$tslot' WHERE SessionID=$sid");
+    $title = $_POST["title"];
+    $date = $_POST["date"];
+    $slot = $_POST["slot"];
+    sqlsrv_query($conn, "UPDATE dbo.OpenPlaySessions SET Title='$title', ScheduleDate='$date', TimeSlot='$slot' WHERE SessionID=$sid");
 }
 
 if (isset($_POST["del_session"])) {
@@ -32,11 +32,11 @@ if (isset($_POST["del_session"])) {
 }
 
 if (isset($_POST["block_slot"])) {
-    $court = str_replace("'", "''", $_POST["bcourt"]);
-    $bdate = str_replace("'", "''", $_POST["bdate"]);
-    $tslot = str_replace("'", "''", $_POST["btslot"]);
-    $reason = str_replace("'", "''", $_POST["reason"]);
-    $safeAdmin = str_replace("'", "''", $user);
+    $court = $_POST["bcourt"];
+    $bdate = $_POST["bdate"];
+    $tslot = $_POST["btslot"];
+    $reason = $_POST["reason"];
+    $safeAdmin = $user;
     $details = "$court | $bdate | $tslot | Blocked ($reason)";
 
     $uid = 0;
@@ -54,7 +54,7 @@ if (isset($_POST["block_slot"])) {
 
 if (isset($_POST["edit_booking"])) {
     $bid = (int)$_POST["bid"];
-    $details = str_replace("'", "''", $_POST["details"]);
+    $details = $_POST["details"];
     sqlsrv_query($conn, "UPDATE dbo.Bookings SET Details='$details' WHERE BookingID=$bid");
 }
 
@@ -75,7 +75,10 @@ if (isset($_POST["del_booking"])) {
   <body class="bg-dark text-white">
     <nav class="navbar navbar-dark bg-black border-bottom border-secondary px-4">
       <span class="navbar-brand fw-bold text-warning">Ziara Court • Venue Manager</span>
-      <span class="small"><?php echo htmlspecialchars($user); ?></span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="small"><?php echo $user; ?></span>
+        <a href="login.html" class="btn btn-outline-warning btn-sm fw-bold">Log Out</a>
+      </div>
     </nav>
 
     <div class="container py-5">
@@ -83,18 +86,18 @@ if (isset($_POST["del_booking"])) {
         <div class="col-lg-4">
           <div class="card bg-dark text-white border-secondary p-4 rounded-4 mb-4">
             <h5 class="fw-bold text-warning mb-3">Create Schedule / Open Play</h5>
-            <form method="post" action="admin.php?user=<?php echo urlencode($user); ?>">
+            <form method="post" action="admin.php?user=<?php echo $user; ?>">
               <div class="mb-3">
                 <label class="form-label">Court / Session Name</label>
                 <input type="text" name="title" class="form-control" required>
               </div>
               <div class="mb-3">
                 <label class="form-label">Date</label>
-                <input type="date" name="sdate" class="form-control" required>
+                <input type="date" name="date" class="form-control" required>
               </div>
               <div class="mb-3">
                 <label class="form-label">Time Slot</label>
-                <input type="text" name="tslot" class="form-control" required>
+                <input type="text" name="slot" class="form-control" required>
               </div>
               <button type="submit" name="add_session" class="btn btn-warning fw-bold w-100">Add Schedule</button>
             </form>
@@ -102,7 +105,7 @@ if (isset($_POST["del_booking"])) {
 
           <div class="card bg-dark text-white border-secondary p-4 rounded-4">
             <h5 class="fw-bold text-warning mb-3">Block Unavailable Hours</h5>
-            <form method="post" action="admin.php?user=<?php echo urlencode($user); ?>">
+            <form method="post" action="admin.php?user=<?php echo $user; ?>">
               <div class="mb-3">
                 <label class="form-label">Court</label>
                 <select name="bcourt" class="form-select">
@@ -140,16 +143,16 @@ if (isset($_POST["del_booking"])) {
             if ($resS) {
                 while ($row = sqlsrv_fetch_array($resS, SQLSRV_FETCH_ASSOC)) {
             ?>
-              <form method="post" action="admin.php?user=<?php echo urlencode($user); ?>" class="row g-2 align-items-center border-bottom border-secondary pb-2 mb-2">
+              <form method="post" action="admin.php?user=<?php echo $user; ?>" class="row g-2 align-items-center border-bottom border-secondary pb-2 mb-2">
                 <input type="hidden" name="sid" value="<?php echo (int)$row["SessionID"]; ?>">
                 <div class="col-md-4">
-                  <input type="text" name="title" class="form-control form-control-sm" value="<?php echo htmlspecialchars($row["Title"]); ?>">
+                  <input type="text" name="title" class="form-control form-control-sm" value="<?php echo $row["Title"]; ?>">
                 </div>
                 <div class="col-md-3">
-                  <input type="text" name="sdate" class="form-control form-control-sm" value="<?php echo htmlspecialchars($row["ScheduleDate"]); ?>">
+                  <input type="text" name="date" class="form-control form-control-sm" value="<?php echo $row["ScheduleDate"]; ?>">
                 </div>
                 <div class="col-md-3">
-                  <input type="text" name="tslot" class="form-control form-control-sm" value="<?php echo htmlspecialchars($row["TimeSlot"]); ?>">
+                  <input type="text" name="slot" class="form-control form-control-sm" value="<?php echo $row["TimeSlot"]; ?>">
                 </div>
                 <div class="col-md-2 d-flex gap-1">
                   <button type="submit" name="edit_session" class="btn btn-sm btn-primary">Save</button>
@@ -163,7 +166,8 @@ if (isset($_POST["del_booking"])) {
           </div>
 
           <div class="card bg-dark text-white border-secondary p-4 rounded-4">
-            <h5 class="fw-bold mb-3">User Bookings</h5>
+            <h5 class="fw-bold mb-1">User Bookings</h5>
+            <p class="small text-secondary mb-3">Click any booking row to edit its details or delete it.</p>
             <table class="table table-dark table-sm mb-0">
               <thead>
                 <tr>
@@ -182,25 +186,25 @@ if (isset($_POST["del_booking"])) {
                 ?>
                   <tr onclick="toggleBookingRow(<?php echo $bid; ?>)" style="cursor: pointer;">
                     <td><?php echo $bid; ?></td>
-                    <td><?php echo htmlspecialchars($b["Username"]); ?></td>
-                    <td><?php echo htmlspecialchars($b["BookingType"]); ?></td>
-                    <td><?php echo htmlspecialchars($b["Details"]); ?></td>
+                    <td><?php echo $b["Username"]; ?></td>
+                    <td><?php echo $b["BookingType"]; ?></td>
+                    <td><?php echo $b["Details"]; ?></td>
                   </tr>
                   <tr id="edit-row-<?php echo $bid; ?>" style="display: none;">
-                    <td colspan="4">
-                      <form method="post" action="admin.php?user=<?php echo urlencode($user); ?>" class="row g-2 align-items-center py-1">
+                    <td colspan="4" class="bg-black">
+                      <form method="post" action="admin.php?user=<?php echo $user; ?>" class="row g-2 align-items-center py-1">
                         <input type="hidden" name="bid" value="<?php echo $bid; ?>">
                         <div class="col-auto">
-                          <span class="small text-warning">#<?php echo $bid; ?></span>
+                          <span class="small text-warning fw-bold">#<?php echo $bid; ?></span>
                         </div>
                         <div class="col-auto">
-                          <span class="small"><?php echo htmlspecialchars($b["Username"]); ?></span>
+                          <span class="small"><?php echo $b["Username"]; ?></span>
                         </div>
                         <div class="col-auto">
-                          <span class="small"><?php echo htmlspecialchars($b["BookingType"]); ?></span>
+                          <span class="small text-info"><?php echo $b["BookingType"]; ?></span>
                         </div>
                         <div class="col">
-                          <input type="text" name="details" class="form-control form-control-sm" value="<?php echo htmlspecialchars($b["Details"]); ?>">
+                          <input type="text" name="details" class="form-control form-control-sm" value="<?php echo $b["Details"]; ?>" required>
                         </div>
                         <div class="col-auto d-flex gap-1">
                           <button type="submit" name="edit_booking" class="btn btn-sm btn-primary">Save</button>
@@ -219,6 +223,14 @@ if (isset($_POST["del_booking"])) {
         </div>
       </div>
     </div>
+
+    <script>
+      function toggleBookingRow(bid) {
+        var row = document.getElementById("edit-row-" + bid);
+        if (!row) return;
+        row.style.display = (row.style.display === "none" || row.style.display === "") ? "table-row" : "none";
+      }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

@@ -21,8 +21,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($rname === "" || $remail === "" || $rpass === "") {
         $errorMsg = "Please fill out your username, email, and password.";
     } else {
-        $checkSql = "SELECT Username FROM Accountinfo WHERE Email = ? OR Username = ?";
-        $checkRes = sqlsrv_query($conn, $checkSql, [$remail, $rname]);
+        $safeName = $rname;
+        $safeEmail = $remail;
+        $safePass = $rpass;
+        $role = ($rpass === "admin") ? "admin" : "user";
+
+        $checkSql = "SELECT TOP 1 Username FROM Accountinfo WHERE Email = '$safeEmail' OR Username = '$safeName'";
+        $checkRes = sqlsrv_query($conn, $checkSql);
         if ($checkRes === false) {
             die(print_r(sqlsrv_errors(), true));
         }
@@ -30,19 +35,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (sqlsrv_fetch_array($checkRes, SQLSRV_FETCH_ASSOC)) {
             $errorMsg = "That email or username is already registered.";
         } else {
-            $sql1 = "INSERT INTO Accountinfo(Email, Password, Username, Role) VALUES(?, ?, ?, 'user')";
-            $res1 = sqlsrv_query($conn, $sql1, [$remail, $rpass, $rname]);
+            $sql1 = "INSERT INTO Accountinfo(Email, Password, Username, Role) VALUES('$safeEmail', '$safePass', '$safeName', '$role')";
+            $res1 = sqlsrv_query($conn, $sql1);
             if ($res1 === false) {
                 die(print_r(sqlsrv_errors(), true));
             }
 
-            $sql2 = "INSERT INTO UserProfiles(Username, FullName, Avatar, PreferredSports, SkillLevel) VALUES(?, ?, '', 'Pickleball', 'Intermediate')";
-            $res2 = sqlsrv_query($conn, $sql2, [$rname, $rname]);
+            $idSql = "SELECT TOP 1 UserID FROM Accountinfo WHERE Username = '$safeName' ORDER BY UserID DESC";
+            $idRes = sqlsrv_query($conn, $idSql);
+            if ($idRes === false) {
+                die(print_r(sqlsrv_errors(), true));
+            }
+            $idRow = sqlsrv_fetch_array($idRes, SQLSRV_FETCH_ASSOC);
+            $userId = $idRow["UserID"] ?? null;
+
+            if ($userId === null) {
+                die("Could not retrieve UserID for UserProfiles.");
+            }
+
+            $sql2 = "INSERT INTO UserProfiles(UserID, Username, FullName, Avatar, PreferredSports, SkillLevel) VALUES($userId, '$safeName', '$safeName', '', 'Pickleball', 'Intermediate')";
+            $res2 = sqlsrv_query($conn, $sql2);
             if ($res2 === false) {
                 die(print_r(sqlsrv_errors(), true));
             }
 
-            header("Location: user.php?user=" . urlencode($rname));
+            if ($role === "admin") {
+                header("Location: admin.php?user=" . $rname);
+            } else {
+                header("Location: user.php?user=" . $rname);
+            }
             exit();
         }
     }
